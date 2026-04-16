@@ -1,0 +1,153 @@
+<!--
+To Do List Pro - Feature Summary
+
+Core features:
+- Add new tasks
+- Delete existing tasks
+- View task list
+- Mark tasks as complete or incomplete
+
+Advanced features:
+- Set and display task priority levels
+- Input due dates for tasks
+- Save tasks to a file and load them back
+- Show pending tasks separately from completed tasks
+
+Additional feature:
+- Organize tasks using categories or tags for easier filtering and project grouping
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do List Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <!-- Daily Thought Section -->
+        <div class="thought-section">
+            <div class="thought-content">
+                <span class="thought-icon">💭</span>
+                <p class="thought-text" id="dailyThought">Every small step forward is progress. Start with what you can do today!</p>
+            </div>
+        </div>
+        
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="header-content">
+                <h1 class="main-title">📋 To Do List Pro</h1>
+                <p class="subtitle">✨ Your Smart Task Management Companion</p>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggle" class="theme-btn">🌙</button>
+            </div>
+        </div>
+        
+        <!-- Task Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Total Tasks</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="pendingTasks">0</span>
+                <span class="stat-label">Pending</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">Completed</span>
+            </div>
+        </div>
+        
+        <!-- Task Input Section -->
+        <div class="input-section">
+            <div class="input-wrapper">
+                <input type="text" id="taskInput" placeholder="✍️ What's on your mind?" required>
+                <div class="input-options">
+                    <select id="prioritySelect" class="priority-select">
+                        <option value="low">🟢 Low</option>
+                        <option value="medium" selected>🟡 Medium</option>
+                        <option value="high">🔴 High</option>
+                    </select>
+                    <input type="date" id="dueDateInput" class="date-input">
+                    <input type="text" id="categoryInput" placeholder="🏷️ Category" class="category-input">
+                </div>
+            </div>
+            <button id="addTaskBtn" class="add-btn">➕ Add</button>
+        </div>
+        
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-header">
+                <h3>📊 Progress</h3>
+                <span id="progressText" class="progress-percentage">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-buttons">
+                <button id="showAllBtn" class="filter-btn active">
+                    <span class="filter-icon">📌</span>
+                    <span>All</span>
+                </button>
+                <button id="showPendingBtn" class="filter-btn">
+                    <span class="filter-icon">⏳</span>
+                    <span>Pending</span>
+                </button>
+                <button id="showCompletedBtn" class="filter-btn">
+                    <span class="filter-icon">✅</span>
+                    <span>Completed</span>
+                </button>
+            </div>
+            <select id="categoryFilter" class="category-select">
+                <option value="">🏷️ All Categories</option>
+            </select>
+        </div>
+        
+        <!-- Task List -->
+        <div class="tasks-wrapper">
+            <ul id="taskList" class="task-list"></ul>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon">🎉</div>
+                <p>No tasks to show. Create one to get started!</p>
+            </div>
+        </div>
+        
+        <!-- Save/Load Section -->
+        <div class="save-load-section">
+            <button id="saveBtn" class="save-btn">
+                <i class="fas fa-download"></i>
+                💾 Export
+            </button>
+            <button id="loadBtn" class="load-btn">
+                <i class="fas fa-upload"></i>
+                📁 Import
+            </button>
+            <input type="file" id="fileInput" accept=".json" style="display: none;">
+        </div>
+        
+        <!-- Help Section -->
+        <div class="help-section">
+            <details>
+                <summary>💡 Tips & Shortcuts</summary>
+                <ul>
+                    <li><strong>Drag & Drop:</strong> Reorder tasks by dragging them</li>
+                    <li><strong>Keyboard:</strong> Ctrl+Enter to add task, Ctrl+S to save, Ctrl+L to load</li>
+                    <li><strong>Filters:</strong> Click buttons to show All, Pending, or Completed tasks</li>
+                    <li><strong>Categories:</strong> Organize tasks with custom categories</li>
+                </ul>
+            </details>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
